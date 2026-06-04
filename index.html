@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>¿Me perdonas mi princesa hermosa?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#060308;
+--accent:#ff6b9a;
+--accent2:#ffb6c1;
+--soft:#ffd9e2;
+}
+
+html,body{
+height:100%;
+margin:0;
+font-family:Montserrat,sans-serif;
+background:
+radial-gradient(ellipse at 20% 10%, rgba(255,107,154,0.06), transparent 8%),
+linear-gradient(180deg,#0b0710 0%, #060308 60%);
+color:#fff;
+overflow:hidden;
+}
+
+.stage{
+position:relative;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.card{
+width:100%;
+max-width:980px;
+background:rgba(255,255,255,0.03);
+backdrop-filter:blur(6px);
+border-radius:20px;
+padding:28px;
+box-shadow:0 10px 40px rgba(0,0,0,0.6);
+position:relative;
+overflow:hidden;
+}
+
+.logo{
+font-family:'Great Vibes',cursive;
+font-size:44px;
+color:var(--soft);
+}
+
+.content{
+display:grid;
+grid-template-columns:1fr 360px;
+gap:18px;
+align-items:center;
+}
+
+.message{
+padding:18px;
+}
+
+h1{
+font-size:34px;
+margin:0 0 8px 0;
+color:var(--accent);
+}
+
+.lead{
+font-size:16px;
+color:#ffeef6;
+}
+
+.box{
+background:rgba(255,255,255,0.03);
+border-radius:12px;
+padding:14px;
+margin-top:12px;
+}
+
+.btn{
+padding:12px 18px;
+border-radius:12px;
+background:linear-gradient(90deg,var(--accent),var(--accent2));
+color:white;
+font-weight:700;
+border:none;
+cursor:pointer;
+}
+
+input{
+width:100%;
+padding:10px;
+border-radius:10px;
+border:none;
+background:rgba(255,255,255,0.05);
+color:white;
+}
+
+.right{
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.preview{
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+border-radius:12px;
+}
+
+.big-heart{
+font-size:86px;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+0%{transform:scale(1)}
+40%{transform:scale(1.12)}
+100%{transform:scale(1)}
+}
+
+.rainArea{
+position:absolute;
+inset:0;
+pointer-events:none;
+}
+
+.drop{
+position:absolute;
+top:-40px;
+font-weight:800;
+font-size:18px;
+white-space:nowrap;
+}
+
+.small{
+font-size:13px;
+opacity:0.9;
+}
+
+.sparkle{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+background:white;
+filter:blur(6px);
+}
+
+@media(max-width:880px){
+.content{
+grid-template-columns:1fr;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stage">
+
+<div class="card">
+
+<div class="logo">Te Amo</div>
+
+<div class="content">
+
+<div class="message">
+
+<h1 id="title">
+¿Me perdonas mi princesa hermosa, mi Dayi linda? 💖
+</h1>
+
+<p class="lead">
+He preparado esto con todo mi corazón,
+porque eres alguien demasiado especial para ti, en nuestro 11vo aniversario.
+Quería hacer algo bonito y diferente,
+algo que pudiera sacarte una sonrisa aunque sea pequeña. 💖
+</p>
+
+<div class="box">
+
+<p>
+Escribe tu resuesta mi amor, recuerda que toy bien tristem :c
+</p>
+
+<div style="margin-top:10px;display:flex;gap:8px;">
+
+<input id="nameInput" type="text" placeholder="Nombre...">
+
+<button id="personalize" class="btn">
+Personalizar
+</button>
+
+</div>
+
+<div style="margin-top:10px;display:flex;gap:8px;">
+
+<button id="askBtn" class="btn">
+chi 💌
+</button>
+
+<button id="surpriseBtn" class="btn">
+besame wapa ✨
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="preview box">
+
+<div style="text-align:center">
+
+<div class="big-heart">❤️</div>
+
+<div id="previewText"
+style="margin-top:8px;font-weight:700;color:#ffd9e2">
+
+Dayi, eres mi persona favorita. ❤️
+
+</div>
+
+</div>
+
+</div>
+
+<div class="box">
+
+<div class="small">🌸 Eres mi calma en la tormenta.</div>
+
+<div class="small">🌙 Tus ojos se volvieron mi lugar favorito.</div>
+
+<div class="small">✨ Cada latido me recuerda a ti.</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="rainArea" id="rainArea"></div>
+
+<div id="sparkles"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const rand=(a,b)=>Math.random()*(b-a)+a;
+
+const colors=[
+'#ff6b9a',
+'#ff9ab8',
+'#ffd1e6',
+'#ff7fb3',
+'#ffb6c1'
+];
+
+const phrases=[
+'Te amo y siempre lo hare',
+'Eres mi todo',
+'Mi persona favorita',
+'Contigo siempre preciosa',
+'Te quiero a mi lado siempre mi botcita hecha con IA'
+];
+
+const rainArea=document.getElementById('rainArea');
+
+function makeDrop(text){
+
+const el=document.createElement('div');
+
+el.className='drop';
+
+el.style.left=rand(2,96)+'%';
+
+el.style.color=
+colors[Math.floor(rand(0,colors.length))];
+
+el.textContent=text;
+
+el.animate([
+{transform:'translateY(-30px)',opacity:0},
+{transform:'translateY(calc(100vh + 40px))',opacity:1}
+],
+{
+duration:rand(4000,9000),
+iterations:1
+}).onfinish=()=>el.remove();
+
+rainArea.appendChild(el);
+
+}
+
+setInterval(()=>{
+makeDrop(
+phrases[Math.floor(rand(0,phrases.length))]
+);
+},350);
+
+document.getElementById('personalize')
+.addEventListener('click',()=>{
+
+const name=
+document.getElementById('nameInput').value;
+
+if(!name)return;
+
+document.getElementById('previewText')
+.textContent=`${name}, eres mi persona favorita ❤️`;
+
+});
+
+document.getElementById('askBtn')
+.addEventListener('click',()=>{
+
+for(let i=0;i<60;i++){
+
+setTimeout(()=>{
+makeDrop(
+phrases[Math.floor(rand(0,phrases.length))]
+);
+},i*40);
+
+}
+
+});
+
+document.getElementById('surpriseBtn')
+.addEventListener('click',()=>{
+
+for(let i=0;i<180;i++){
+
+setTimeout(()=>{
+makeDrop(
+phrases[Math.floor(rand(0,phrases.length))]
+);
+},i*25);
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
